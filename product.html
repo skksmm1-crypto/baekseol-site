@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>백설 제품 상세 시안</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="site.css?v=20261204f">
+<link rel="stylesheet" href="product.css?v=20261204d">
+</head>
+<body data-page="product">
+
+<div data-chrome="top"></div>
+
+<main class="pdp">
+  <!-- picture gallery on the left, product information on the right -->
+  <div class="pdp-main" id="pdMain">
+    <div class="pdp-thumbs" id="pdThumbs"></div>
+    <div class="pdp-stage"><img id="pdBig" src="" alt=""></div>
+    <div class="pdp-info">
+      <h1 class="pdp-name" id="pdName"></h1>
+      <div class="pdp-sub" id="pdSub"></div>
+      <p class="pdp-desc" id="pdDesc"></p>
+      <div class="pdp-price" id="pdPrice"></div>
+      <div class="pdp-opt" id="pdOpt"></div>
+      <div class="pdp-buy">
+        <div class="pdp-qty">
+          <button type="button" id="pdMinus" aria-label="−">−</button>
+          <output id="pdQty">1</output>
+          <button type="button" id="pdPlus" aria-label="+">+</button>
+        </div>
+        <a class="pdp-ask" id="pdAsk" href="#" data-t="ft_btn"></a>
+      </div>
+      <div class="pdp-acc" id="pdAcc"></div>
+    </div>
+  </div>
+
+  <div class="pdp-none" id="pdNone" hidden>
+    <p data-t="d_none"></p>
+    <a class="pill" href="products.html" data-t="m_all"></a>
+  </div>
+
+  <section class="pdp-video" id="pdVideo" hidden></section>
+
+  <section class="pdp-rel" id="pdRel">
+    <h2 class="title" data-t="d_rel_h"></h2>
+    <p class="pdp-rel-sub" id="pdRelSub"></p>
+    <div class="pdp-rel-grid" id="pdRelGrid"></div>
+  </section>
+
+  <section class="pdp-doc" id="pdDoc">
+    <!-- the dermatologist, on every product page (the client asked for it on the Baekseol pages too) -->
+    <div class="pdp-doc-card">
+      <img src="img2/p_doctor.jpg" alt="Craig A. Kraffert M.D." loading="lazy">
+      <div class="pdp-doc-text">
+        <span class="pdp-doc-eb" data-t="d_doc_eb"></span>
+        <h3>Dr. Craig A. Kraffert, MD</h3>
+        <p data-t="d_doc_p"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pdp-faq" id="pdFaq" hidden>
+    <h2 class="title" data-t="d_faq_h"></h2>
+    <p class="pdp-rel-sub" data-t="d_faq_p"></p>
+    <div class="pdp-faq-list" id="pdFaqList"></div>
+    <div class="pdp-faq-more"><span data-t="d_more"></span><a href="#" data-t="f_contact"></a></div>
+  </section>
+
+  <!-- Baekseol products only, filled by product.js: the brand, with the picture of its line; under the questions -->
+  <section class="pdp-doc pdp-brand" id="pdBrand" hidden>
+    <div class="pdp-doc-card bs">
+      <img id="pdBrandImg" alt="Baekseol" loading="lazy">
+      <div class="pdp-doc-text">
+        <span class="pdp-doc-eb" id="pdBrandEb"></span>
+        <h3 id="pdBrandH"></h3>
+        <p id="pdBrandP"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-chrome="bottom"></div>
+
+<script src="site.js?v=20261204b"></script>
+<script src="product-data.js?v=20261125g"></script>
+<script src="baekseol-ingredients.js?v=20261125n"></script>
+<script src="baekseol-data.js?v=20261204a"></script>
+<script src="product.js?v=20261125s"></script>
+</body>
+</html>

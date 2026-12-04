@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>발주 문의 · Baekseol</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="site.css?v=20261204f">
+<link rel="stylesheet" href="order.css?v=20261203b">
+</head>
+<body data-page="order">
+
+<div data-chrome="top"></div>
+
+<!-- Order inquiry: the same form as baekseol.kr (bbs/write.php?bo_table=order): six one-line fields, the message, a file,
+     the consent notice and one button. Texts carry data-o (filled by order.js).
+     Sending opens the visitor's mail app with the answers addressed to info@opuslife.net. -->
+<main class="ord"><div class="in">
+  <div class="title-wrap"><div class="eyebrow">ORDER</div><h1 class="title" data-o="h"></h1><p class="subtitle" data-o="p"></p></div>
+
+  <form class="ord-form" id="oForm" novalidate>
+    <div class="ord-card" id="oFields"></div>
+
+    <section class="ord-agree">
+      <h2 data-o="ag_h"></h2>
+      <p data-o="ag_p"></p>
+      <ul id="oTerms"></ul>
+      <label class="ord-check"><input type="checkbox" id="oAgree" required><span data-o="ag_ok"></span></label>
+    </section>
+
+    <p class="ord-err" id="oErr" role="alert"></p>
+    <button type="submit" class="ord-send" data-o="send"></button>
+  </form>
+
+  <div class="ord-done" id="oDone" hidden tabindex="-1">
+    <h2 data-o="done_h"></h2>
+    <p data-o="done_p"></p>
+    <a class="pill" href="partner.html" data-o="back"></a>
+  </div>
+</div></main>
+
+<div data-chrome="bottom"></div>
+
+<script src="site.js?v=20261204b"></script>
+<script src="order.js?v=20261204a"></script>
+</body>
+</html>
