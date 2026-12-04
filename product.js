@@ -101,7 +101,7 @@ function draw() {
   // size or shade
   const opt = pd && pd.opt, box = document.getElementById("pdOpt");
   const item = opt ? opt.items[sel] : null;
-  document.getElementById("pdPrice").textContent = (item && item.price) || PRICE[pid] || "";   // Baekseol has no prices yet
+  document.getElementById("pdPrice").textContent = (item && item.price) || PRICE[pid] || "";
   if (opt) {
     const label = opt.kind === "shade" ? t("d_shade") : t("d_size");
     box.innerHTML = `<div class="pdp-opt-label">${esc(label)}: <b>${esc(item.name)}${opt.size ? " · " + esc(opt.size) : ""}</b></div>`

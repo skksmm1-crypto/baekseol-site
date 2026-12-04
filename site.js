@@ -43,9 +43,9 @@ document.querySelector('[data-chrome="top"]').outerHTML = `<div class="announce"
         <a class="mega-hero bsk" href="product.html?id=b_cream_main"><img src="img2/p_hero1.jpg" alt="" loading="lazy"><i aria-hidden="true"></i><span class="mega-badge" data-t="ft_badge"></span>
           <span class="mega-body"><span class="mega-ttl">Premium All In One Lift Cream</span><span class="mega-sc" data-t="ft_sub"></span><span class="mega-cta"><span data-t="b_btn"></span><svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13M10 1.5L14.5 6 10 10.5"/></svg></span></span></a>
         <div class="mega-stack">
-          <a class="mega-row" href="product.html?id=b_bb_light_a"><span class="mega-rph ph"><img src="img2/f_bb.jpg?v=1125i" alt="" loading="lazy"><span class="mega-chip">$11.00</span></span>
+          <a class="mega-row" href="product.html?id=b_bb_light_a"><span class="mega-rph ph"><img src="img2/f_bb.jpg?v=1125i" alt="" loading="lazy"><span class="mega-chip">$42.00</span></span>
             <span class="mega-rtx"><span class="mega-rnm">All In One BB Cream</span><span class="mega-rrd" data-t="m_f2_p"></span><span class="mega-rvw"><span data-t="m_view"></span><svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13M10 1.5L14.5 6 10 10.5"/></svg></span></span></a>
-          <a class="mega-row" href="product.html?id=b_ampoule_main"><span class="mega-rph ph"><img src="img2/f_ampoule.jpg?v=1125i" alt="" loading="lazy"><span class="mega-chip">$11.00</span></span>
+          <a class="mega-row" href="product.html?id=b_ampoule_main"><span class="mega-rph ph"><img src="img2/f_ampoule.jpg?v=1125i" alt="" loading="lazy"><span class="mega-chip">$78.00</span></span>
             <span class="mega-rtx"><span class="mega-rnm">Active All In One Ampoule</span><span class="mega-rrd" data-t="b2_p"></span><span class="mega-rvw"><span data-t="m_view"></span><svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13M10 1.5L14.5 6 10 10.5"/></svg></span></span></a>
         </div>
       </div>
@@ -336,7 +336,8 @@ const PRICE = { a_dailywonder: "$45.00", a_exfolipowder: "$55.00", a_wonderwash:
   a_aquaveil: "$19.00 - $59.00", a_botanical: "$72.00", a_aqualotion: "$70.00", a_aquacream: "$29.00 - $90.00", a_hydrolift: "$99.00",
   a_wondercream: "$39.00 - $125.00", a_eyeconic: "$90.00", a_overnight: "$79.00", a_popdeco: "$36.00", a_uvdaily: "$55.00",
   a_nfbb: "$49.00 - $58.00", a_uvbb: "$58.00", a_claymask: "$11.00 - $45.00", a_sulfurplus: "$75.00", a_soothingmask: "$80.00",
-  a_chlorella: "$80.00", a_silktox: "$20.00 - $100.00" };
+  a_chlorella: "$80.00", a_silktox: "$20.00 - $100.00",
+  b_wash_main: "$28.00", b_toner_main: "$54.00", b_ampoule_main: "$78.00", b_cream_main: "$72.00", b_sun_main: "$33.00", b_bb_light_a: "$42.00", b_cushion: "$45.00" };
 const L = { qv: ["빠른 보기", "Быстрый просмотр", "Quick view"], size: ["용량 선택", "Выбрать объём", "Choose Size"], ask: ["문의하기", "Написать нам", "Send inquiry"] };
 // raise this mark when a card picture is replaced under the same file name, so browsers fetch it again
 const IMG_V = "1125i";
