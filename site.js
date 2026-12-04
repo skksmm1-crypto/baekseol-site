@@ -436,6 +436,8 @@ function setDrawer(on) { drawer.classList.toggle("open", on); burger.setAttribut
 burger.addEventListener("click", () => setDrawer(true));
 drawer.addEventListener("click", e => { if (e.target.closest("[data-close], a")) setDrawer(false); });
 addEventListener("keydown", e => { if (e.key === "Escape") setDrawer(false); });
+// a section opened low in the drawer would unfold below the screen: bring its heading to the top so what opened is seen (toggle does not bubble, hence capture)
+drawer.addEventListener("toggle", e => { if (e.target.open && drawer.classList.contains("open")) e.target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, true);
 if (self !== top) document.documentElement.classList.add("framed");
 // transparent header over the hero, white after it; a page without a hero keeps the white header
 const hd = document.querySelector(".header"), hero = document.querySelector(".hero");
