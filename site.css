@@ -79,7 +79,8 @@ ul { list-style: none; }
 .mov.shown { opacity: 1; transform: none; }
 
 /* product card: price, and the extra block that appears on hover (divider, pill button, quick view) */
-.pprice { margin-top: 8px; font-size: 14px; line-height: 17px; font-weight: 600; color: var(--ink); }
+/* cards in one row are equally tall: the price and the hover block under it sit on one line however the name and subtitle wrap */
+.pprice { margin-top: auto; padding-top: 8px; font-size: 14px; line-height: 17px; font-weight: 600; color: var(--ink); }
 .hov { display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity 0.2s ease; }
 .card:hover .hov, .card:focus-within .hov { opacity: 1; }
 .hov i { width: 22px; height: 1px; background: var(--ink); margin-top: 8px; }
