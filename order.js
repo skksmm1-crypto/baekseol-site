@@ -10,9 +10,11 @@ const O = {
   need: ["* 표시 항목을 모두 입력해 주세요.", "Заполните все поля, отмеченные *.", "Please fill in every field marked *."],
   mail: ["이메일 주소를 확인해 주세요.", "Проверьте адрес электронной почты.", "Please check the email address."],
   agree: ["개인정보 수집 및 이용에 동의해 주세요.", "Подтвердите согласие на обработку данных.", "Please agree to the collection and use of personal information."],
-  done_h: ["메일 앱에서 보내기를 눌러 주세요.", "Нажмите «Отправить» в почтовом приложении.", "Press Send in your mail app."],
-  done_p: ["입력하신 내용을 메일에 담았습니다. 첨부할 파일은 메일에 직접 추가해 주세요. 메일 앱이 열리지 않으면 info@opuslife.net 으로 보내 주세요.", "Мы перенесли ваши данные в письмо. Файлы прикрепите прямо к письму. Если почтовое приложение не открылось, напишите на info@opuslife.net.", "Your details are now in an email. Attach any files to that email. If your mail app did not open, write to info@opuslife.net."],
+  done_h: ["문의가 접수되었습니다.", "Запрос принят.", "Your inquiry has been received."],
+  done_p: ["담당자가 확인 후 남겨 주신 연락처로 연락드리겠습니다. 보내실 파일이 있으면 info@opuslife.net 으로 보내 주세요.", "Наш менеджер свяжется с вами по указанным контактам. Файлы можно отправить на info@opuslife.net.", "Our team will contact you at the details you left. If you have files to share, send them to info@opuslife.net."],
   subj: ["발주 문의", "Запрос на заказ", "Order inquiry"],
+  sending: ["보내는 중…", "Отправка…", "Sending…"],
+  fail: ["전송하지 못했습니다. 잠시 후 다시 시도하거나 info@opuslife.net 으로 메일을 보내 주세요.", "Не удалось отправить. Повторите позже или напишите на info@opuslife.net.", "We could not send it. Please try again shortly, or write to info@opuslife.net."],
   back: ["글로벌 파트너십으로", "К глобальному партнёрству", "Back to Global Partnership"],
 };
 // [name, input type (area: the message, file: the attachment), label, placeholder, required]
@@ -52,8 +54,8 @@ onRender(() => {
   $("oErr").textContent = "";
 });
 
-// checks the form, then opens the visitor's mail app with the answers addressed to the company.
-// shortcut: it relies on the visitor having a mail app and pressing Send, and cannot carry a file; move to a form service or a server when inquiries matter
+// checks the form, then sends the answers through FormSubmit (formsubmit.co), which mails them to the company. No server of ours is involved.
+// shortcut: no file upload and no copy kept anywhere but that mailbox, move to a server or a paid form service when inquiries need attachments or a record
 $("oForm").addEventListener("submit", e => {
   e.preventDefault();
   const fields = FIELDS.filter(f => f[4]).map(f => $("o_" + f[0]));
@@ -64,8 +66,13 @@ $("oForm").addEventListener("submit", e => {
   const why = empty ? "need" : badMail ? "mail" : !$("oAgree").checked ? "agree" : "";
   $("oErr").textContent = why ? O[why][lang] : "";
   if (why) { (empty || (badMail ? mail : $("oAgree"))).focus(); return; }
-  const body = FIELDS.map(f => `${f[2][lang]}: ${$("o_" + f[0]).value.trim()}`).join("\n");
-  location.href = `mailto:info@opuslife.net?subject=${encodeURIComponent(`${O.subj[lang]} · ${$("o_company").value.trim()}`)}&body=${encodeURIComponent(body)}`;
-  $("oForm").hidden = true; $("oDone").hidden = false; $("oDone").focus();
-  scrollTo({ top: 0 });
+  const data = { _subject: `${O.subj[lang]} · ${$("o_company").value.trim()}`, _replyto: mail.value.trim(), _template: "table", _captcha: "false" };
+  FIELDS.forEach(f => { data[f[2][2]] = $("o_" + f[0]).value.trim(); });   // English labels, so the mail reads the same whatever language the visitor used
+  const btn = e.target.querySelector(".ord-send");
+  btn.disabled = true; btn.textContent = O.sending[lang];
+  fetch("https://formsubmit.co/ajax/info@opuslife.net", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
+    .then(r => r.json()).then(r => { if (String(r.success) !== "true") throw new Error(r.message); })
+    .then(() => { $("oForm").hidden = true; $("oDone").hidden = false; $("oDone").focus(); scrollTo({ top: 0 }); })
+    .catch(() => { $("oErr").textContent = O.fail[lang]; })
+    .finally(() => { btn.disabled = false; btn.textContent = O.send[lang]; });
 });
